@@ -438,8 +438,10 @@
     }
 
     function escapeHtml(str = "") {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
-    }
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
 
     document.getElementById("searchInput").oninput = renderAnnouncements;
     document.querySelectorAll(".cat-btn").forEach(btn => {
