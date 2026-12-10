@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة التعليمات والتنبيهات | أنا المصري</title>
+  <title>بوابة أنا المصري الداخلية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -15,14 +15,9 @@
           fontFamily: { cairo: ['Cairo', 'sans-serif'] },
           colors: {
             brand: {
-              navy: '#1A4169',
-              steel: '#36628A',
-              sky: '#7EA6D1',
-              mint: '#5BB893',
-              teal: '#488B94',
-              dark: '#1D353A',
-              light: '#F7F9FB',
-              border: '#DCE2E8'
+              navy: '#1A4169', steel: '#36628A', sky: '#7EA6D1',
+              mint: '#5BB893', teal: '#488B94', dark: '#1D353A',
+              light: '#F4F7FA', border: '#DCE2E8'
             }
           }
         }
@@ -30,527 +25,350 @@
     };
   </script>
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #F7F9FB; color: #1D353A; }
+    body { font-family: 'Cairo', sans-serif; background-color: #F4F7FA; color: #1D353A; }
     .hidden-view { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- شاشة التحميل المبدئية -->
+  <!-- شاشة التحميل -->
   <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center gap-3">
     <div class="w-10 h-10 border-4 border-brand-navy border-t-transparent rounded-full animate-spin"></div>
-    <p class="text-brand-navy font-semibold">جاري التحميل...</p>
+    <p class="text-brand-navy font-bold">جاري تحميل البوابة...</p>
   </div>
 
-  <!-- شاشة تسجيل الدخول وإنشاء حساب -->
+  <!-- شاشة تسجيل الدخول -->
   <section id="authSection" class="hidden-view flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-brand-navy via-brand-steel to-brand-teal">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 border border-brand-border">
       <div class="text-center mb-6">
         <img src="logo.png" alt="أنا المصري" class="h-16 mx-auto mb-3 object-contain"
              onerror="this.style.display='none'; document.getElementById('fallbackLogoAuth').classList.remove('hidden');" />
         <div id="fallbackLogoAuth" class="hidden text-2xl font-extrabold text-brand-navy mb-2">the egyptian | أنا المصري</div>
-        <h1 class="text-xl font-bold text-brand-navy">بوابة التعليمات والتنبيهات الداخلية</h1>
-        <p class="text-sm text-gray-500 mt-1">سجّل دخولك لمتابعة آخر قرارات الإدارة</p>
+        <h1 class="text-xl font-bold text-brand-navy">بوابة أنا المصري الداخلية</h1>
+        <p class="text-xs text-gray-500 mt-1">التواصل الداخلي وإدارة التعليمات</p>
       </div>
 
-      <!-- التبديل بين دخول وحساب جديد -->
-      <div class="flex bg-gray-100 rounded-xl p-1 mb-6">
-        <button id="tabLogin" class="flex-1 py-2 text-sm font-bold rounded-lg bg-brand-navy text-white transition">تسجيل الدخول</button>
-        <button id="tabRegister" class="flex-1 py-2 text-sm font-bold rounded-lg text-gray-600 transition">حساب موظف جديد</button>
+      <div class="flex bg-gray-100 rounded-xl p-1 mb-5">
+        <button id="tabLogin" class="flex-1 py-2 text-sm font-bold rounded-lg bg-brand-navy text-white">تسجيل الدخول</button>
+        <button id="tabRegister" class="flex-1 py-2 text-sm font-bold rounded-lg text-gray-600">حساب تجريبي جديد</button>
       </div>
 
       <div id="authError" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm"></div>
 
-      <!-- فورم الدخول -->
       <form id="loginForm" class="space-y-4">
         <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">البريد الإلكتروني</label>
-          <input id="loginEmail" type="email" required placeholder="name@company.com"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+          <label class="block text-sm font-semibold mb-1">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">كلمة المرور</label>
-          <input id="loginPassword" type="password" required placeholder="••••••••"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+          <label class="block text-sm font-semibold mb-1">كلمة المرور</label>
+          <input id="loginPassword" type="password" required class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy hover:bg-brand-steel text-white font-bold transition shadow-md">
-          دخول
-        </button>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-navy hover:bg-brand-steel text-white font-bold transition">دخول</button>
       </form>
 
-      <!-- فورم التسجيل -->
-      <form id="registerForm" class="hidden space-y-4">
+      <form id="registerForm" class="hidden space-y-3">
         <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">الاسم بالكامل</label>
-          <input id="regName" type="text" required placeholder="مثال: أحمد محمد"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+          <label class="block text-sm font-semibold mb-1">الاسم بالكامل</label>
+          <input id="regName" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-brand-border" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-sm font-semibold mb-1">الإدارة</label>
+            <select id="regDept" class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm">
+              <option value="it">تكنولوجيا المعلومات IT</option>
+              <option value="finance">الإدارة المالية</option>
+              <option value="hr">الموارد البشرية HR</option>
+              <option value="operations">العمليات والفروع</option>
+              <option value="marketing">التسويق والاتصال</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">الدرجة الوظيفية</label>
+            <input id="regGrade" type="text" placeholder="مثال: أخصائي" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+          </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">القسم / الفرع</label>
-          <input id="regDept" type="text" required placeholder="مثال: الحسابات / فرع المعادي"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+          <label class="block text-sm font-semibold mb-1">البريد الإلكتروني</label>
+          <input id="regEmail" type="email" required class="w-full px-3.5 py-2 rounded-xl border border-brand-border" />
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">البريد الإلكتروني</label>
-          <input id="regEmail" type="email" required placeholder="name@company.com"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+          <label class="block text-sm font-semibold mb-1">كلمة المرور</label>
+          <input id="regPassword" type="password" minlength="6" required class="w-full px-3.5 py-2 rounded-xl border border-brand-border" />
         </div>
-        <div>
-          <label class="block text-sm font-semibold mb-1 text-brand-dark">كلمة المرور (6 أحرف على الأقل)</label>
-          <input id="regPassword" type="password" minlength="6" required placeholder="••••••••"
-                 class="w-full px-4 py-2.5 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-mint hover:bg-brand-teal text-white font-bold transition shadow-md">
-          إنشاء حساب
-        </button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-mint hover:bg-brand-teal text-white font-bold transition">إنشاء حساب</button>
       </form>
     </div>
   </section>
 
-  <!-- الواجهة الرئيسية (الداشبورد) -->
-  <div id="dashboardSection" class="hidden-view flex-1 flex flex-col">
-    <!-- الهيدر -->
-    <header class="bg-white border-b border-brand-border sticky top-0 z-30 shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+  <!-- البوابة الرئيسية -->
+  <div id="portalSection" class="hidden-view flex-1 flex flex-col">
+    <!-- الهيدر العلوي -->
+    <header class="bg-brand-navy text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <img src="logo.png" alt="أنا المصري" class="h-11 object-contain"
-               onerror="this.style.display='none'; document.getElementById('fallbackLogoHeader').classList.remove('hidden');" />
-          <span id="fallbackLogoHeader" class="hidden text-xl font-extrabold text-brand-navy">the egyptian</span>
-          <div class="border-r border-brand-border pr-3">
-            <h1 class="text-base md:text-lg font-extrabold text-brand-navy leading-tight">بوابة التعليمات والتنبيهات</h1>
-            <p class="text-xs text-gray-500">التواصل الداخلي - مؤسسة أنا المصري</p>
+          <div class="bg-white px-2.5 py-1 rounded-lg">
+            <img src="logo.png" alt="أنا المصري" class="h-8 object-contain"
+                 onerror="this.style.display='none'; document.getElementById('fallbackLogoHeader').classList.remove('hidden');" />
+            <span id="fallbackLogoHeader" class="hidden text-base font-extrabold text-brand-navy">the egyptian</span>
+          </div>
+          <div>
+            <h1 class="text-base md:text-lg font-extrabold leading-tight">بوابة أنا المصري الداخلية</h1>
+            <p id="headerUserMeta" class="text-xs text-brand-sky"></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <div class="text-left">
-            <p id="userNameDisplay" class="text-sm font-bold text-brand-dark"></p>
-            <span id="userRoleBadge" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
-          </div>
-          <button id="logoutBtn" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold transition">
-            خروج
-          </button>
-        </div>
+        <nav class="flex flex-wrap items-center gap-1.5 text-sm font-bold">
+          <button data-nav="home" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-brand-navy">الرئيسية</button>
+          <button data-nav="departments" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">الإدارات</button>
+          <button data-nav="complaints" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">الرسائل والشكاوى</button>
+          <button id="navUsersBtn" data-nav="users" class="hidden nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">إدارة المستخدمين</button>
+          <button id="logoutBtn" class="mr-2 px-3 py-1.5 rounded-lg bg-red-500/90 hover:bg-red-600 text-white text-xs">خروج</button>
+        </nav>
       </div>
     </header>
 
-    <!-- المحتوى -->
-    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
 
-      <!-- شريط الأدمن (يظهر للأدمن فقط) -->
-      <div id="adminControls" class="hidden mb-6 p-4 rounded-2xl bg-brand-navy text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
-        <div>
-          <h2 class="font-bold text-base">لوحة تحكم الإدارة</h2>
-          <p class="text-xs text-brand-sky">يمكنك إضافة أو تعديل التنبيهات وإدارة صلاحيات الموظفين</p>
-        </div>
-        <div class="flex gap-2">
-          <button id="openAddModalBtn" class="px-4 py-2 rounded-xl bg-brand-mint hover:bg-brand-teal text-white font-bold text-sm transition">
-            + إضافة تنبيه جديد
-          </button>
-          <button id="openUsersModalBtn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition">
-            إدارة الصلاحيات
-          </button>
-        </div>
-      </div>
+      <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+      <section id="view-home" class="space-y-6">
+        <!-- رسالة رئيس مجلس الأمناء + روابط سريعة -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- رسالة رئيس مجلس الأمناء -->
+          <div class="bg-gradient-to-br from-brand-navy to-brand-steel text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">كلمة الإدارة العليا</span>
+                <button id="editChairmanBtn" class="hidden text-xs bg-brand-mint px-2.5 py-1 rounded-lg font-bold hover:bg-brand-teal">تعديل</button>
+              </div>
+              <h2 id="chairmanTitle" class="text-xl font-extrabold mb-2">رسالة رئيس مجلس الأمناء</h2>
+              <p id="chairmanExcerpt" class="text-sm text-white/90 leading-relaxed line-clamp-4"></p>
+            </div>
+            <button id="readChairmanFullBtn" class="mt-4 self-start text-xs font-bold underline text-brand-sky hover:text-white">اقرأ الرسالة كاملة ←</button>
+          </div>
 
-      <!-- البحث والفلترة -->
-      <div class="bg-white p-4 rounded-2xl border border-brand-border shadow-sm mb-6 flex flex-col md:flex-row gap-3 items-center justify-between">
-        <input id="searchInput" type="text" placeholder="ابحث في العنوان أو تفاصيل التنبيه..."
-               class="w-full md:w-80 px-4 py-2 rounded-xl border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-steel text-sm" />
-        <div class="flex flex-wrap gap-2" id="categoryFilters">
-          <button data-cat="الكل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-brand-navy text-white">الكل</button>
-          <button data-cat="عاجل" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">عاجل</button>
-          <button data-cat="قرار إداري" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">قرار إداري</button>
-          <button data-cat="تنبيه" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">تنبيه</button>
-          <button data-cat="عام" class="cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">عام</button>
+          <!-- روابط سريعة -->
+          <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-brand-border shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-extrabold text-brand-navy">روابط سريعة</h2>
+              <button id="addLinkBtn" class="hidden text-xs font-bold bg-brand-navy text-white px-3 py-1.5 rounded-lg hover:bg-brand-steel">+ إضافة رابط</button>
+            </div>
+            <div id="quickLinksGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- قائمة التنبيهات -->
-      <div id="announcementsList" class="space-y-4"></div>
+        <!-- التعاميم العامة + الفعاليات القادمة -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- أحدث التعاميم العامة -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-lg font-extrabold text-brand-navy">أحدث التعاميم وتحديثات السياسات</h2>
+              <button id="addGeneralAnnBtn" class="hidden text-xs font-bold bg-brand-mint text-white px-3.5 py-2 rounded-xl hover:bg-brand-teal">+ نشر تعميم عام</button>
+            </div>
+            <div id="generalAnnouncementsList" class="space-y-4"></div>
+          </div>
+
+          <!-- الفعاليات القادمة -->
+          <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm h-fit">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-extrabold text-brand-navy">الفعاليات القادمة</h2>
+              <button id="addEventBtn" class="hidden text-xs font-bold bg-brand-navy text-white px-3 py-1.5 rounded-lg">+ فعالية</button>
+            </div>
+            <div id="eventsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. صفحة الإدارات ==================== -->
+      <section id="view-departments" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-brand-navy">إدارات المؤسسة</h2>
+            <p class="text-xs text-gray-500">الرسالة العامة متاحة للجميع — التعليمات الداخلية متاحة لموظفي الإدارة فقط</p>
+          </div>
+        </div>
+
+        <div id="departmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- تفاصيل الإدارة المختارة -->
+        <div id="deptDetailBox" class="hidden bg-white rounded-2xl p-6 border border-brand-border shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+            <div>
+              <h3 id="selectedDeptName" class="text-xl font-extrabold text-brand-navy"></h3>
+              <p id="selectedDeptPublicMsg" class="text-sm text-gray-600 mt-1"></p>
+            </div>
+            <div class="flex gap-2">
+              <button id="editDeptPublicBtn" class="hidden px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold">تعديل الرسالة العامة</button>
+              <button id="addDeptAnnBtn" class="hidden px-3.5 py-1.5 rounded-lg bg-brand-navy hover:bg-brand-steel text-white text-xs font-bold">+ نشر تعليمات للإدارة</button>
+            </div>
+          </div>
+
+          <div id="deptPrivateContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. صفحة الرسائل والشكاوى ==================== -->
+      <section id="view-complaints" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- إرسال رسالة / شكوى -->
+          <div class="bg-white rounded-2xl p-6 border border-brand-border shadow-sm h-fit">
+            <h2 class="text-lg font-extrabold text-brand-navy mb-4">إرسال رسالة أو شكوى</h2>
+            <form id="complaintForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1">توجيه الرسالة إلى</label>
+                <select id="compTarget" class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm">
+                  <option value="dept_manager">مدير إدارتي</option>
+                  <option value="super_admin">الإدارة العليا</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">الموضوع</label>
+                <input id="compSubject" type="text" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1">التفاصيل</label>
+                <textarea id="compMessage" rows="4" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-navy hover:bg-brand-steel text-white font-bold text-sm">إرسال</button>
+            </form>
+          </div>
+
+          <!-- قائمة الرسائل -->
+          <div class="lg:col-span-2 space-y-4">
+            <h2 class="text-lg font-extrabold text-brand-navy">صندوق الرسائل والشكاوى</h2>
+            <div id="complaintsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. إدارة المستخدمين (للأدمن فقط) ==================== -->
+      <section id="view-users" class="hidden bg-white rounded-2xl p-6 border border-brand-border shadow-sm">
+        <h2 class="text-lg font-extrabold text-brand-navy mb-4">إدارة صلاحيات الموظفين والإدارات</h2>
+        <div id="usersTable" class="space-y-2"></div>
+      </section>
+
     </main>
   </div>
 
-  <!-- مودال إضافة / تعديل تنبيه (للأدمن فقط) -->
-  <div id="announcementModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6">
-      <div class="flex items-center justify-between mb-4 border-b pb-3">
-        <h3 id="modalTitle" class="text-lg font-bold text-brand-navy">إضافة تنبيه جديد</h3>
-        <button id="closeAnnouncementModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">×</button>
+  <!-- ==================== المودالات ==================== -->
+  <!-- مودال إضافة/تعديل تعميم أو تعليمات -->
+  <div id="annModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 id="annModalTitle" class="font-extrabold text-brand-navy">نشر تعليمات</h3>
+        <button onclick="window.closeModal('annModal')" class="text-2xl text-gray-400">×</button>
       </div>
-      <form id="announcementForm" class="space-y-4">
-        <input type="hidden" id="editDocId" />
+      <form id="annForm" class="space-y-3">
+        <input type="hidden" id="annEditId" />
+        <input type="hidden" id="annScope" />
+        <input type="hidden" id="annDeptId" />
         <div>
-          <label class="block text-sm font-semibold mb-1">عنوان التنبيه</label>
-          <input id="annTitle" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-brand-border focus:ring-2 focus:ring-brand-steel focus:outline-none" />
+          <label class="block text-xs font-bold mb-1">العنوان</label>
+          <input id="annTitle" type="text" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm font-semibold mb-1">التصنيف</label>
-            <select id="annCategory" class="w-full px-3.5 py-2 rounded-xl border border-brand-border focus:ring-2 focus:ring-brand-steel focus:outline-none">
-              <option value="تنبيه">تنبيه</option>
+            <label class="block text-xs font-bold mb-1">التصنيف</label>
+            <select id="annCategory" class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm">
+              <option value="تعميم">تعميم</option>
               <option value="عاجل">عاجل</option>
-              <option value="قرار إداري">قرار إداري</option>
-              <option value="عام">عام</option>
+              <option value="سياسات">سياسات</option>
+              <option value="تعليمات">تعليمات</option>
             </select>
           </div>
           <div class="flex items-end pb-2">
-            <label class="flex items-center gap-2 cursor-pointer text-sm font-semibold">
-              <input id="annPinned" type="checkbox" class="w-4 h-4 accent-brand-navy" />
-              تثبيت في الأعلى
+            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+              <input id="annPinned" type="checkbox" class="w-4 h-4 accent-brand-navy" /> تثبيت في الأعلى
             </label>
           </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold mb-1">تفاصيل التعليمات</label>
-          <textarea id="annContent" rows="5" required class="w-full px-3.5 py-2 rounded-xl border border-brand-border focus:ring-2 focus:ring-brand-steel focus:outline-none"></textarea>
+          <label class="block text-xs font-bold mb-1">التفاصيل</label>
+          <textarea id="annContent" rows="4" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">إرفاق صورة (اختياري)</label>
+          <input id="annImage" type="file" accept="image/*" class="w-full text-xs" />
+          <div id="annImgPreviewBox" class="hidden mt-2">
+            <img id="annImgPreview" class="max-h-40 rounded-lg border" />
+            <button type="button" id="annRemoveImgBtn" class="text-xs text-red-600 font-bold mt-1">إزالة الصورة</button>
+          </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="cancelAnnouncementBtn" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm">إلغاء</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy hover:bg-brand-steel text-white font-bold text-sm">حفظ ونشر</button>
+          <button type="button" onclick="window.closeModal('annModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">حفظ ونشر</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- مودال إدارة صلاحيات المستخدمين (للأدمن فقط) -->
-  <div id="usersModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-4 border-b pb-3">
-        <h3 class="text-lg font-bold text-brand-navy">إدارة صلاحيات الموظفين</h3>
-        <button id="closeUsersModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">×</button>
+  <!-- مودال عرض المطلعون بالأسماء -->
+  <div id="readersModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl max-h-[80vh] flex flex-col">
+      <div class="flex justify-between items-center border-b pb-3 mb-3">
+        <h3 class="font-extrabold text-brand-navy">الموظفون الذين أكدوا الاطلاع</h3>
+        <button onclick="window.closeModal('readersModal')" class="text-2xl text-gray-400">×</button>
       </div>
-      <div id="usersList" class="overflow-y-auto space-y-2 flex-1"></div>
+      <div id="readersList" class="overflow-y-auto space-y-2 flex-1 text-sm"></div>
     </div>
   </div>
 
-  <!-- كود Firebase والمنطق البرمجي -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
-      createUserWithEmailAndPassword, signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
-      collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, arrayUnion, getDocs
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- مودال عرض/تعديل رسالة رئيس مجلس الأمناء -->
+  <div id="chairmanModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 id="chairmanModalHeading" class="font-extrabold text-brand-navy">رسالة رئيس مجلس الأمناء</h3>
+        <button onclick="window.closeModal('chairmanModal')" class="text-2xl text-gray-400">×</button>
+      </div>
+      <div id="chairmanReadView" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line"></div>
+      <form id="chairmanEditForm" class="hidden space-y-3">
+        <input id="chairmanTitleInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm font-bold" />
+        <textarea id="chairmanBodyInput" rows="6" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="window.closeModal('chairmanModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDyxC0wsyt8cfHVEjGJ9x4A8SPegPg6yZ4",
-      authDomain: "ana-elmasry-portal.firebaseapp.com",
-      projectId: "ana-elmasry-portal",
-      storageBucket: "ana-elmasry-portal.firebasestorage.app",
-      messagingSenderId: "807105779662",
-      appId: "1:807105779662:web:594834fc0ef50cff497d9f",
-      measurementId: "G-KCJPL7HN2R"
-    };
+  <!-- مودال إضافة رابط سريع -->
+  <div id="linkModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-brand-navy">إضافة رابط سريع</h3>
+        <button onclick="window.closeModal('linkModal')" class="text-2xl text-gray-400">×</button>
+      </div>
+      <form id="linkForm" class="space-y-3">
+        <input id="linkTitle" type="text" placeholder="اسم الرابط (مثال: نظام دلتا)" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+        <input id="linkUrl" type="url" placeholder="https://..." required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="window.closeModal('linkModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+  <!-- مودال إضافة فعالية -->
+  <div id="eventModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-brand-navy">إضافة فعالية قادمة</h3>
+        <button onclick="window.closeModal('eventModal')" class="text-2xl text-gray-400">×</button>
+      </div>
+      <form id="eventForm" class="space-y-3">
+        <input id="eventTitle" type="text" placeholder="عنوان الفعالية" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+        <input id="eventDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+        <input id="eventTime" type="text" placeholder="الوقت (مثال: 10:00 صباحاً)" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="window.closeModal('eventModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    let currentUser = null;
-    let currentUserProfile = null;
-    let allAnnouncements = [];
-    let selectedCategory = "الكل";
-    let unsubscribeAnnouncements = null;
-
-    const loadingScreen = document.getElementById("loadingScreen");
-    const authSection = document.getElementById("authSection");
-    const dashboardSection = document.getElementById("dashboardSection");
-    const authError = document.getElementById("authError");
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-
-    tabLogin.onclick = () => {
-      loginForm.classList.remove("hidden");
-      registerForm.classList.add("hidden");
-      tabLogin.className = "flex-1 py-2 text-sm font-bold rounded-lg bg-brand-navy text-white transition";
-      tabRegister.className = "flex-1 py-2 text-sm font-bold rounded-lg text-gray-600 transition";
-      authError.classList.add("hidden");
-    };
-    tabRegister.onclick = () => {
-      registerForm.classList.remove("hidden");
-      loginForm.classList.add("hidden");
-      tabRegister.className = "flex-1 py-2 text-sm font-bold rounded-lg bg-brand-navy text-white transition";
-      tabLogin.className = "flex-1 py-2 text-sm font-bold rounded-lg text-gray-600 transition";
-      authError.classList.add("hidden");
-    };
-
-    function showAuthError(msg) {
-      authError.textContent = msg;
-      authError.classList.remove("hidden");
-    }
-
-    loginForm.onsubmit = async (e) => {
-      e.preventDefault();
-      authError.classList.add("hidden");
-      try {
-        const email = document.getElementById("loginEmail").value.trim();
-        const pass = document.getElementById("loginPassword").value;
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (err) {
-        showAuthError("تأكد من صحة البريد الإلكتروني وكلمة المرور.");
-      }
-    };
-
-    registerForm.onsubmit = async (e) => {
-      e.preventDefault();
-      authError.classList.add("hidden");
-      try {
-        const name = document.getElementById("regName").value.trim();
-        const dept = document.getElementById("regDept").value.trim();
-        const email = document.getElementById("regEmail").value.trim();
-        const pass = document.getElementById("regPassword").value;
-
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        await setDoc(doc(db, "users", cred.user.uid), {
-          name,
-          department: dept,
-          email,
-          role: "viewer",
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        showAuthError("تعذّر إنشاء الحساب: ربما البريد مسجّل بالفعل أو كلمة المرور ضعيفة.");
-      }
-    };
-
-    document.getElementById("logoutBtn").onclick = () => signOut(auth);
-
-    onAuthStateChanged(auth, async (user) => {
-      if (unsubscribeAnnouncements) unsubscribeAnnouncements();
-
-      if (!user) {
-        currentUser = null;
-        currentUserProfile = null;
-        dashboardSection.classList.add("hidden-view");
-        authSection.classList.remove("hidden-view");
-        loadingScreen.classList.add("hidden-view");
-        return;
-      }
-
-      currentUser = user;
-      const userSnap = await getDoc(doc(db, "users", user.uid));
-      currentUserProfile = userSnap.exists()
-        ? userSnap.data()
-        : { name: user.email, department: "-", role: "viewer" };
-
-      document.getElementById("userNameDisplay").textContent = currentUserProfile.name;
-      const badge = document.getElementById("userRoleBadge");
-      const adminControls = document.getElementById("adminControls");
-
-      if (currentUserProfile.role === "admin") {
-        badge.textContent = "إدارة / أدمن";
-        badge.className = "inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-mint/20 text-brand-dark";
-        adminControls.classList.remove("hidden");
-      } else {
-        badge.textContent = "موظف - عرض فقط";
-        badge.className = "inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-sky/25 text-brand-navy";
-        adminControls.classList.add("hidden");
-      }
-
-      authSection.classList.add("hidden-view");
-      dashboardSection.classList.remove("hidden-view");
-      loadingScreen.classList.add("hidden-view");
-
-      listenToAnnouncements();
-    });
-
-    function listenToAnnouncements() {
-      const q = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
-      unsubscribeAnnouncements = onSnapshot(q, (snapshot) => {
-        allAnnouncements = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        allAnnouncements.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-        renderAnnouncements();
-      });
-    }
-
-    function renderAnnouncements() {
-      const container = document.getElementById("announcementsList");
-      const term = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const filtered = allAnnouncements.filter(item => {
-        const matchCat = selectedCategory === "الكل" || item.category === selectedCategory;
-        const matchSearch = !term ||
-          (item.title || "").toLowerCase().includes(term) ||
-          (item.content || "").toLowerCase().includes(term);
-        return matchCat && matchSearch;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white p-10 rounded-2xl border border-brand-border text-center text-gray-500">لا توجد تنبيهات مطابقة حالياً.</div>`;
-        return;
-      }
-
-      const isAdmin = currentUserProfile?.role === "admin";
-
-      container.innerHTML = filtered.map(item => {
-        const readBy = Array.isArray(item.readBy) ? item.readBy : [];
-        const hasRead = readBy.includes(currentUser.uid);
-        const dateStr = item.createdAt?.toDate
-          ? item.createdAt.toDate().toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" })
-          : "الآن";
-
-        const catColors = {
-          "عاجل": "bg-red-100 text-red-700",
-          "قرار إداري": "bg-brand-navy/10 text-brand-navy",
-          "تنبيه": "bg-amber-100 text-amber-800",
-          "عام": "bg-brand-teal/15 text-brand-teal"
-        };
-
-        return `
-          <article class="bg-white rounded-2xl p-5 border ${item.pinned ? 'border-brand-navy ring-1 ring-brand-navy/20' : 'border-brand-border'} shadow-sm">
-            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-              <div class="flex flex-wrap items-center gap-2">
-                ${item.pinned ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-navy text-white">مثبت</span>' : ''}
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${catColors[item.category] || 'bg-gray-100 text-gray-700'}">${escapeHtml(item.category || 'عام')}</span>
-                <span class="text-xs text-gray-400">${dateStr}</span>
-              </div>
-              ${isAdmin ? `
-                <div class="flex gap-2 text-xs font-bold">
-                  <button onclick="window.editAnnouncement('${item.id}')" class="px-2.5 py-1 rounded-lg bg-brand-sky/20 text-brand-navy hover:bg-brand-sky/40">تعديل</button>
-                  <button onclick="window.deleteAnnouncement('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 hover:bg-red-100">حذف</button>
-                </div>
-              ` : ''}
-            </div>
-
-            <h3 class="text-lg font-extrabold text-brand-navy mb-2">${escapeHtml(item.title)}</h3>
-            <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line mb-4">${escapeHtml(item.content)}</p>
-
-            <div class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-xs text-gray-500">نُشر بواسطة: <strong class="text-brand-dark">${escapeHtml(item.authorName || 'الإدارة')}</strong></span>
-              <div class="flex items-center gap-3">
-                ${isAdmin ? `<span class="text-xs font-semibold text-brand-steel">اطّلع عليه: ${readBy.length} موظف</span>` : ''}
-                <button onclick="window.acknowledgeAnnouncement('${item.id}')"
-                  ${hasRead ? 'disabled' : ''}
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${hasRead ? 'bg-brand-mint/20 text-brand-dark cursor-default' : 'bg-brand-steel hover:bg-brand-navy text-white'}">
-                  ${hasRead ? 'تم الاطلاع ✓' : 'تأكيد الاطلاع'}
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function escapeHtml(str = "") {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-    document.getElementById("searchInput").oninput = renderAnnouncements;
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.onclick = () => {
-        selectedCategory = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200";
-        });
-        btn.className = "cat-btn px-3.5 py-1.5 rounded-xl text-sm font-bold bg-brand-navy text-white";
-        renderAnnouncements();
-      };
-    });
-
-    window.acknowledgeAnnouncement = async (id) => {
-      await updateDoc(doc(db, "announcements", id), {
-        readBy: arrayUnion(currentUser.uid)
-      });
-    };
-
-    const annModal = document.getElementById("announcementModal");
-    const annForm = document.getElementById("announcementForm");
-
-    document.getElementById("openAddModalBtn").onclick = () => {
-      document.getElementById("modalTitle").textContent = "إضافة تنبيه جديد";
-      document.getElementById("editDocId").value = "";
-      annForm.reset();
-      annModal.classList.remove("hidden");
-    };
-
-    const closeAnnModal = () => annModal.classList.add("hidden");
-    document.getElementById("closeAnnouncementModal").onclick = closeAnnModal;
-    document.getElementById("cancelAnnouncementBtn").onclick = closeAnnModal;
-
-    window.editAnnouncement = (id) => {
-      const item = allAnnouncements.find(a => a.id === id);
-      if (!item) return;
-      document.getElementById("modalTitle").textContent = "تعديل التنبيه";
-      document.getElementById("editDocId").value = item.id;
-      document.getElementById("annTitle").value = item.title;
-      document.getElementById("annCategory").value = item.category;
-      document.getElementById("annPinned").checked = !!item.pinned;
-      document.getElementById("annContent").value = item.content;
-      annModal.classList.remove("hidden");
-    };
-
-    window.deleteAnnouncement = async (id) => {
-      if (!confirm("هل أنت متأكد من حذف هذا التنبيه؟")) return;
-      await deleteDoc(doc(db, "announcements", id));
-    };
-
-    annForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("editDocId").value;
-      const payload = {
-        title: document.getElementById("annTitle").value.trim(),
-        category: document.getElementById("annCategory").value,
-        pinned: document.getElementById("annPinned").checked,
-        content: document.getElementById("annContent").value.trim(),
-        updatedAt: serverTimestamp()
-      };
-
-      if (editId) {
-        await updateDoc(doc(db, "announcements", editId), payload);
-      } else {
-        await addDoc(collection(db, "announcements"), {
-          ...payload,
-          authorName: currentUserProfile.name,
-          authorId: currentUser.uid,
-          readBy: [],
-          createdAt: serverTimestamp()
-        });
-      }
-      closeAnnModal();
-    };
-
-    const usersModal = document.getElementById("usersModal");
-    document.getElementById("closeUsersModal").onclick = () => usersModal.classList.add("hidden");
-    document.getElementById("openUsersModalBtn").onclick = async () => {
-      usersModal.classList.remove("hidden");
-      await loadUsersList();
-    };
-
-    async function loadUsersList() {
-      const list = document.getElementById("usersList");
-      list.innerHTML = `<p class="text-sm text-gray-500 text-center py-4">جاري تحميل المستخدمين...</p>`;
-      const snap = await getDocs(collection(db, "users"));
-      list.innerHTML = snap.docs.map(d => {
-        const u = d.data();
-        const isSelf = d.id === currentUser.uid;
-        const isUserAdmin = u.role === "admin";
-        return `
-          <div class="p-3 rounded-xl border border-brand-border flex items-center justify-between gap-2">
-            <div>
-              <p class="font-bold text-sm text-brand-dark">${escapeHtml(u.name)} ${isSelf ? '(أنت)' : ''}</p>
-              <p class="text-xs text-gray-500">${escapeHtml(u.email)} — ${escapeHtml(u.department || '-')}</p>
-            </div>
-            <button ${isSelf ? 'disabled' : ''} onclick="window.toggleUserRole('${d.id}', '${isUserAdmin ? 'viewer' : 'admin'}')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isSelf ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : isUserAdmin ? 'bg-red-50 text-red-700 hover:bg-red-100' : 'bg-brand-navy text-white hover:bg-brand-steel'}">
-              ${isUserAdmin ? 'سحب صلاحية الأدمن' : 'ترقية إلى أدمن'}
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.toggleUserRole = async (uid, newRole) => {
-      await updateDoc(doc(db, "users", uid), { role: newRole });
-      await loadUsersList();
-    };
-  </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
