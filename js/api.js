@@ -32,7 +32,9 @@ export const api = {
   async register({ name, departmentId, grade, email, password }) {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await setDoc(doc(db, "users", cred.user.uid), {
-      name, departmentId, grade, email, role: "employee", createdAt: serverTimestamp()
+      name, departmentId, grade, email, role: "employee",
+      lastSeen: serverTimestamp(),
+      createdAt: serverTimestamp()
     });
     return cred.user;
   },
@@ -47,7 +49,14 @@ export const api = {
     return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
   },
 
+  listenAllUsers: (cb) => onSnapshot(collection(db, "users"), (s) => {
+    cb(s.docs.map(d => ({ uid: d.id, ...d.data() })));
+  }),
+
   updateUser: (uid, data) => updateDoc(doc(db, "users", uid), data),
+
+  // تحديث وقت آخر دخول للموظف
+  updateLastSeen: (uid) => updateDoc(doc(db, "users", uid), { lastSeen: serverTimestamp() }).catch(() => {}),
 
   // رسالة رئيس مجلس الأمناء
   listenChairmanMessage: (cb) => onSnapshot(doc(db, "settings", "chairman"), (snap) => {
@@ -110,7 +119,11 @@ export const api = {
     if (user.role === "super_admin") {
       q = query(collection(db, "complaints"));
     } else if (user.role === "dept_manager") {
-      q = query(collection(db, "complaints"), where("departmentId", "==", user.departmentId));
+      q = query(
+        collection(db, "complaints"),
+        where("departmentId", "==", user.departmentId),
+        where("targetType", "==", "dept_manager")
+      );
     } else {
       q = query(collection(db, "complaints"), where("senderId", "==", user.uid));
     }
@@ -118,6 +131,62 @@ export const api = {
       const items = s.docs.map(d => ({ id: d.id, ...d.data() }));
       items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       cb(items);
+    }, (err) => console.error("Complaints error:", err));
+  },
+
+  // ==================== الشات والجروبات ====================
+  listenChatGroups: (user, cb) => {
+    const q = user.role === "super_admin"
+      ? query(collection(db, "chat_groups"))
+      : query(collection(db, "chat_groups"), where("members", "array-contains", user.uid));
+    return onSnapshot(q, (s) => {
+      const items = s.docs.map(d => ({ id: d.id, ...d.data() }));
+      items.sort((a, b) => (b.lastMessageAt?.seconds || b.createdAt?.seconds || 0) - (a.lastMessageAt?.seconds || a.createdAt?.seconds || 0));
+      cb(items);
+    }, (err) => console.error("Chat groups error:", err));
+  },
+
+  createChatGroup: ({ name, createdBy, createdByName, members }) => addDoc(collection(db, "chat_groups"), {
+    name, createdBy, createdByName, members,
+    lastMessage: "تم إنشاء الجروب",
+    lastMessageAt: serverTimestamp(),
+    createdAt: serverTimestamp()
+  }),
+
+  addMembersToGroup: (groupId, memberUids) => updateDoc(doc(db, "chat_groups", groupId), {
+    members: arrayUnion(...memberUids)
+  }),
+
+  deleteChatGroup: (groupId) => deleteDoc(doc(db, "chat_groups", groupId)),
+
+  listenGroupMessages: (groupId, cb) => {
+    const q = query(collection(db, "chat_groups", groupId, "messages"), orderBy("createdAt", "asc"));
+    return onSnapshot(q, (s) => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+  },
+
+  async sendChatMessage(groupId, user, text) {
+    const nowStr = new Date().toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "medium" });
+    await addDoc(collection(db, "chat_groups", groupId, "messages"), {
+      senderId: user.uid,
+      senderName: user.name,
+      senderDept: user.departmentId || "",
+      text,
+      createdAt: serverTimestamp(),
+      seenBy: {
+        [user.uid]: { name: user.name, departmentId: user.departmentId || "", at: nowStr }
+      }
     });
-  }
+    await updateDoc(doc(db, "chat_groups", groupId), {
+      lastMessage: `${user.name}: ${text.slice(0, 45)}`,
+      lastMessageAt: serverTimestamp()
+    });
+  },
+
+  markMessageSeen: (groupId, msgId, user) => updateDoc(doc(db, "chat_groups", groupId, "messages", msgId), {
+    [`seenBy.${user.uid}`]: {
+      name: user.name,
+      departmentId: user.departmentId || "",
+      at: new Date().toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "medium" })
+    }
+  }).catch(() => {})
 };
