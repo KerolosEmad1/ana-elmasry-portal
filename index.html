@@ -45,7 +45,7 @@
              onerror="this.style.display='none'; document.getElementById('fallbackLogoAuth').classList.remove('hidden');" />
         <div id="fallbackLogoAuth" class="hidden text-2xl font-extrabold text-brand-navy mb-2">the egyptian | أنا المصري</div>
         <h1 class="text-xl font-bold text-brand-navy">بوابة أنا المصري الداخلية</h1>
-        <p class="text-xs text-gray-500 mt-1">التواصل الداخلي وإدارة التعليمات</p>
+        <p class="text-xs text-gray-500 mt-1">التواصل الداخلي وإدارة التعليمات والمحادثات</p>
       </div>
 
       <div class="flex bg-gray-100 rounded-xl p-1 mb-5">
@@ -120,8 +120,9 @@
 
         <nav class="flex flex-wrap items-center gap-1.5 text-sm font-bold">
           <button data-nav="home" class="nav-btn px-3.5 py-1.5 rounded-lg bg-white text-brand-navy">الرئيسية</button>
+          <button data-nav="chat" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">المحادثات</button>
           <button data-nav="departments" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">الإدارات</button>
-          <button data-nav="complaints" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">الرسائل والشكاوى</button>
+          <button data-nav="complaints" class="nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">الشكاوى</button>
           <button id="navUsersBtn" data-nav="users" class="hidden nav-btn px-3.5 py-1.5 rounded-lg hover:bg-white/15">إدارة المستخدمين</button>
           <button id="logoutBtn" class="mr-2 px-3 py-1.5 rounded-lg bg-red-500/90 hover:bg-red-600 text-white text-xs">خروج</button>
         </nav>
@@ -132,9 +133,7 @@
 
       <!-- ==================== 1. الصفحة الرئيسية ==================== -->
       <section id="view-home" class="space-y-6">
-        <!-- رسالة رئيس مجلس الأمناء + روابط سريعة -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- رسالة رئيس مجلس الأمناء -->
           <div class="bg-gradient-to-br from-brand-navy to-brand-steel text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -147,7 +146,6 @@
             <button id="readChairmanFullBtn" class="mt-4 self-start text-xs font-bold underline text-brand-sky hover:text-white">اقرأ الرسالة كاملة ←</button>
           </div>
 
-          <!-- روابط سريعة -->
           <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-brand-border shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-lg font-extrabold text-brand-navy">روابط سريعة</h2>
@@ -157,9 +155,7 @@
           </div>
         </div>
 
-        <!-- التعاميم العامة + الفعاليات القادمة -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- أحدث التعاميم العامة -->
           <div class="lg:col-span-2 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-lg font-extrabold text-brand-navy">أحدث التعاميم وتحديثات السياسات</h2>
@@ -168,7 +164,6 @@
             <div id="generalAnnouncementsList" class="space-y-4"></div>
           </div>
 
-          <!-- الفعاليات القادمة -->
           <div class="bg-white rounded-2xl p-5 border border-brand-border shadow-sm h-fit">
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-lg font-extrabold text-brand-navy">الفعاليات القادمة</h2>
@@ -179,18 +174,59 @@
         </div>
       </section>
 
-      <!-- ==================== 2. صفحة الإدارات ==================== -->
-      <section id="view-departments" class="hidden space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-extrabold text-brand-navy">إدارات المؤسسة</h2>
-            <p class="text-xs text-gray-500">الرسالة العامة متاحة للجميع — التعليمات الداخلية متاحة لموظفي الإدارة فقط</p>
+      <!-- ==================== 2. المحادثات (الشات والجروبات) ==================== -->
+      <section id="view-chat" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 h-[75vh]">
+          <!-- قائمة الجروبات -->
+          <div class="bg-white rounded-2xl border border-brand-border shadow-sm flex flex-col overflow-hidden">
+            <div class="p-4 border-b flex items-center justify-between bg-brand-light">
+              <h2 class="font-extrabold text-brand-navy">المحادثات والجروبات</h2>
+              <button id="openCreateGroupBtn" class="px-3 py-1.5 rounded-xl bg-brand-navy hover:bg-brand-steel text-white text-xs font-bold">+ جروب جديد</button>
+            </div>
+            <div id="chatGroupsList" class="flex-1 overflow-y-auto divide-y divide-gray-100"></div>
+          </div>
+
+          <!-- نافذة الشات -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-brand-border shadow-sm flex flex-col overflow-hidden">
+            <!-- حالة عدم اختيار جروب -->
+            <div id="chatEmptyState" class="flex-1 flex flex-col items-center justify-center text-gray-400 p-6 text-center">
+              <p class="text-base font-bold text-brand-navy mb-1">اختر محادثة أو أنشئ جروب جديد</p>
+              <p class="text-xs">يمكنك إنشاء جروب مع زملائك أو إضافة إدارة كاملة بضغطة زر</p>
+            </div>
+
+            <!-- شاشة الجروب المفتوح -->
+            <div id="chatActiveBox" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+              <div class="p-4 border-b bg-brand-light flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="activeGroupName" class="font-extrabold text-brand-navy text-base"></h3>
+                  <p id="activeGroupMembersCount" class="text-xs text-gray-500"></p>
+                </div>
+                <div class="flex gap-2">
+                  <button id="openAddMembersBtn" class="px-3 py-1.5 rounded-lg bg-brand-sky/25 text-brand-navy text-xs font-bold hover:bg-brand-sky/40">+ إضافة أعضاء / إدارة</button>
+                  <button id="deleteGroupBtn" class="hidden px-3 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">حذف الجروب</button>
+                </div>
+              </div>
+
+              <div id="chatMessagesList" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F9FBFD]"></div>
+
+              <form id="chatSendForm" class="p-3 border-t bg-white flex gap-2">
+                <input id="chatMsgInput" type="text" required placeholder="اكتب رسالتك هنا..."
+                       class="flex-1 px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-steel" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-steel text-white font-bold text-sm">إرسال</button>
+              </form>
+            </div>
           </div>
         </div>
+      </section>
 
+      <!-- ==================== 3. صفحة الإدارات ==================== -->
+      <section id="view-departments" class="hidden space-y-6">
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-navy">إدارات المؤسسة</h2>
+          <p class="text-xs text-gray-500">الرسالة العامة متاحة للجميع — التعليمات الداخلية متاحة لموظفي الإدارة فقط</p>
+        </div>
         <div id="departmentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <!-- تفاصيل الإدارة المختارة -->
         <div id="deptDetailBox" class="hidden bg-white rounded-2xl p-6 border border-brand-border shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <div>
@@ -202,15 +238,13 @@
               <button id="addDeptAnnBtn" class="hidden px-3.5 py-1.5 rounded-lg bg-brand-navy hover:bg-brand-steel text-white text-xs font-bold">+ نشر تعليمات للإدارة</button>
             </div>
           </div>
-
           <div id="deptPrivateContainer"></div>
         </div>
       </section>
 
-      <!-- ==================== 3. صفحة الرسائل والشكاوى ==================== -->
+      <!-- ==================== 4. صفحة الشكاوى ==================== -->
       <section id="view-complaints" class="hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- إرسال رسالة / شكوى -->
           <div class="bg-white rounded-2xl p-6 border border-brand-border shadow-sm h-fit">
             <h2 class="text-lg font-extrabold text-brand-navy mb-4">إرسال رسالة أو شكوى</h2>
             <form id="complaintForm" class="space-y-3">
@@ -233,7 +267,6 @@
             </form>
           </div>
 
-          <!-- قائمة الرسائل -->
           <div class="lg:col-span-2 space-y-4">
             <h2 class="text-lg font-extrabold text-brand-navy">صندوق الرسائل والشكاوى</h2>
             <div id="complaintsList" class="space-y-3"></div>
@@ -241,9 +274,9 @@
         </div>
       </section>
 
-      <!-- ==================== 4. إدارة المستخدمين (للأدمن فقط) ==================== -->
+      <!-- ==================== 5. إدارة المستخدمين (للأدمن فقط) ==================== -->
       <section id="view-users" class="hidden bg-white rounded-2xl p-6 border border-brand-border shadow-sm">
-        <h2 class="text-lg font-extrabold text-brand-navy mb-4">إدارة صلاحيات الموظفين والإدارات</h2>
+        <h2 class="text-lg font-extrabold text-brand-navy mb-4">إدارة صلاحيات الموظفين وآخر ظهور</h2>
         <div id="usersTable" class="space-y-2"></div>
       </section>
 
@@ -251,12 +284,80 @@
   </div>
 
   <!-- ==================== المودالات ==================== -->
+
+  <!-- مودال إنشاء جروب شات جديد -->
+  <div id="createGroupModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-brand-navy">إنشاء جروب شات جديد</h3>
+        <button onclick="window.closeModal('createGroupModal')" class="text-2xl text-gray-400">&times;</button>
+      </div>
+      <form id="createGroupForm" class="space-y-4 flex-1 flex flex-col overflow-hidden">
+        <div>
+          <label class="block text-xs font-bold mb-1">اسم الجروب</label>
+          <input id="newGroupName" type="text" required placeholder="مثال: فريق تكنولوجيا المعلومات" class="w-full px-3.5 py-2 rounded-xl border border-brand-border text-sm" />
+        </div>
+
+        <!-- إضافة إدارة كاملة بضغطة زر -->
+        <div class="p-3 rounded-xl bg-brand-light border border-brand-border">
+          <label class="block text-xs font-bold text-brand-navy mb-1.5">إضافة إدارة كاملة دفعة واحدة:</label>
+          <div class="flex gap-2">
+            <select id="quickAddDeptSelect" class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white"></select>
+            <button type="button" id="quickAddDeptBtn" class="px-3 py-1.5 rounded-lg bg-brand-mint text-white text-xs font-bold hover:bg-brand-teal">تحديد الإدارة</button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto border rounded-xl p-3 space-y-1.5">
+          <p class="text-xs font-bold text-gray-500 mb-2">اختر الأعضاء:</p>
+          <div id="groupMembersCheckboxes" class="space-y-1.5"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('createGroupModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">إنشاء الجروب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال إضافة أعضاء / إدارة لجروب قائم -->
+  <div id="addMembersModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-brand-navy">إضافة أعضاء أو إدارة للجروب</h3>
+        <button onclick="window.closeModal('addMembersModal')" class="text-2xl text-gray-400">&times;</button>
+      </div>
+      <div class="space-y-3 flex-1 flex flex-col overflow-hidden">
+        <div class="p-3 rounded-xl bg-brand-light border border-brand-border flex gap-2">
+          <select id="addMemberDeptSelect" class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-white"></select>
+          <button type="button" id="addMemberDeptBtn" class="px-3 py-1.5 rounded-lg bg-brand-mint text-white text-xs font-bold">تحديد الإدارة</button>
+        </div>
+        <div id="addMembersCheckboxes" class="flex-1 overflow-y-auto border rounded-xl p-3 space-y-1.5"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="window.closeModal('addMembersModal')" class="px-4 py-2 rounded-xl bg-gray-100 text-xs font-bold">إلغاء</button>
+          <button type="button" id="saveNewMembersBtn" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold">إضافة المحددين</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تقرير حالة الرسالة (شاف / وصلتله / لسه) -->
+  <div id="msgReportModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-2xl p-6 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center border-b pb-3 mb-3">
+        <h3 class="font-extrabold text-brand-navy">تقرير حالة الرسالة</h3>
+        <button onclick="window.closeModal('msgReportModal')" class="text-2xl text-gray-400">&times;</button>
+      </div>
+      <div id="msgReportContent" class="overflow-y-auto space-y-4 flex-1 text-sm"></div>
+    </div>
+  </div>
+
   <!-- مودال إضافة/تعديل تعميم أو تعليمات -->
   <div id="annModal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <h3 id="annModalTitle" class="font-extrabold text-brand-navy">نشر تعليمات</h3>
-        <button onclick="window.closeModal('annModal')" class="text-2xl text-gray-400">×</button>
+        <button onclick="window.closeModal('annModal')" class="text-2xl text-gray-400">&times;</button>
       </div>
       <form id="annForm" class="space-y-3">
         <input type="hidden" id="annEditId" />
@@ -307,7 +408,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl max-h-[80vh] flex flex-col">
       <div class="flex justify-between items-center border-b pb-3 mb-3">
         <h3 class="font-extrabold text-brand-navy">الموظفون الذين أكدوا الاطلاع</h3>
-        <button onclick="window.closeModal('readersModal')" class="text-2xl text-gray-400">×</button>
+        <button onclick="window.closeModal('readersModal')" class="text-2xl text-gray-400">&times;</button>
       </div>
       <div id="readersList" class="overflow-y-auto space-y-2 flex-1 text-sm"></div>
     </div>
@@ -318,7 +419,7 @@
     <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <h3 id="chairmanModalHeading" class="font-extrabold text-brand-navy">رسالة رئيس مجلس الأمناء</h3>
-        <button onclick="window.closeModal('chairmanModal')" class="text-2xl text-gray-400">×</button>
+        <button onclick="window.closeModal('chairmanModal')" class="text-2xl text-gray-400">&times;</button>
       </div>
       <div id="chairmanReadView" class="text-sm text-gray-700 leading-relaxed whitespace-pre-line"></div>
       <form id="chairmanEditForm" class="hidden space-y-3">
@@ -337,7 +438,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <h3 class="font-extrabold text-brand-navy">إضافة رابط سريع</h3>
-        <button onclick="window.closeModal('linkModal')" class="text-2xl text-gray-400">×</button>
+        <button onclick="window.closeModal('linkModal')" class="text-2xl text-gray-400">&times;</button>
       </div>
       <form id="linkForm" class="space-y-3">
         <input id="linkTitle" type="text" placeholder="اسم الرابط (مثال: نظام دلتا)" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
@@ -355,7 +456,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
       <div class="flex justify-between items-center border-b pb-3 mb-4">
         <h3 class="font-extrabold text-brand-navy">إضافة فعالية قادمة</h3>
-        <button onclick="window.closeModal('eventModal')" class="text-2xl text-gray-400">×</button>
+        <button onclick="window.closeModal('eventModal')" class="text-2xl text-gray-400">&times;</button>
       </div>
       <form id="eventForm" class="space-y-3">
         <input id="eventTitle" type="text" placeholder="عنوان الفعالية" required class="w-full px-3 py-2 rounded-xl border border-brand-border text-sm" />
